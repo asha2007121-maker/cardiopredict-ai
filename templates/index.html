@@ -9,32 +9,40 @@ nav{display:flex; justify-content:space-between; align-items:center; padding:15p
 .logo{font-weight:900; font-size:22px} .logo small{display:block; font-size:10px; letter-spacing:3px; color:#666}
 nav a{margin-left:25px; text-decoration:none; color:#555; font-weight:600}
 .hero{display:flex; gap:30px; padding:40px; max-width:1200px; margin:auto; flex-wrap:wrap}
-.left{flex:1; min-width:300px} .badge{background:#1a2340; color:white; padding:8px 16px; border-radius:20px; font-size:12px; font-weight:700}
+.left{flex:1; min-width:300px} .badge{background:#1a2340; color:white; padding:8px 16px; border-radius:20px; font-size:12px}
 h1{font-size:52px; line-height:1.1; margin:20px 0} h1 span{color:#3b82f6}
-.stats{display:flex; gap:15px; margin:20px 0} .stat{background:white; border:1px solid #e5e7eb; padding:15px 20px; border-radius:12px; flex:1} .stat b{font-size:26px}
-.card{background:white; padding:28px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.08); flex:1; min-width:320px}
-label{font-weight:700; display:block; margin-top:14px; font-size:14px} input,select{width:100%; padding:12px; margin-top:5px; border:1px solid #ddd; border-radius:10px; font-size:15px}
-button{width:100%; background:#1a2340; color:white; border:none; padding:15px; border-radius:12px; font-size:17px; font-weight:800; margin-top:20px; cursor:pointer}
-.popup{display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:99; overflow:auto; padding:20px}
+.stats{display:flex; gap:15px; margin:20px 0} .stat{background:white; border:1px solid #e5e7eb; padding:15px 20px; border-radius:12px; text-align:center}
+.card{background:white; padding:28px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.08); flex:1; min-width:300px}
+label{font-weight:700; display:block; margin-top:14px; font-size:14px} input,select{width:100%; padding:12px; margin-top:5px; border:1px solid #ddd; border-radius:10px}
+button{width:100%; background:#1a2340; color:white; border:none; padding:15px; border-radius:12px; font-size:16px; margin-top:18px; cursor:pointer}
+.popup{display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:99}
 .popup-box{background:white; padding:30px; border-radius:20px; text-align:center; max-width:420px; width:95%}
-.reason{text-align:left; background:#f8fafc; padding:10px 12px; border-radius:10px; margin:8px 0; font-size:14px; border-left:4px solid #e63946}
+.reason{text-align:left; background:#f8fafc; padding:10px 12px; border-radius:10px; margin:8px 0; font-size:14px; border-left:4px solid #f59e0b}
 .reason.good{border-left-color:#22c55e}
 .hist{width:100%; border-collapse:collapse; font-size:14px; margin-top:10px} .hist th,.hist td{padding:10px; border-bottom:1px solid #eee; text-align:left}
 .ecg-line{font-family:monospace; color:#e63946; font-size:18px; letter-spacing:2px; overflow:hidden; white-space:nowrap}
 </style>
 </head>
 <body>
-<nav><div class="logo">➕ CardioPredict<small>HEART AI LAB</small></div><div><a href="#">Assessment</a><a href="#">Dashboard</a><a href="#">ECG</a><a href="#">Model</a></div></nav>
+<nav><div class="logo">❤️ CardioPredict<small>HEART AI LAB</small></div><div><a href="#">Assessment</a><a href="#">Dashboard</a><a href="#">Models</a></div></nav>
+
 <div class="hero">
 <div class="left">
 <span class="badge">● AI POWERED • EARLY DETECTION</span>
 <h1>Predict heart disease<br><span>before it happens.</span></h1>
-<p style="color:#555; line-height:1.6;">Enter your clinical values and get an instant, data-driven risk assessment. Built on a validated Random Forest model trained on real patient data.</p>
-<div class="stats"><div class="stat"><b>98.5%</b><br><small>Model Accuracy</small></div><div class="stat"><b>1,025</b><br><small>Patient Records</small></div></div>
+<p style="color:#555; line-height:1.6;">Enter your clinical values and get an instant, data-driven risk assessment with explanation.</p>
+<div class="stats">
+<!-- CORRECTED: Real accuracy from app.py, not hardcoded -->
+<div class="stat"><b>{{ comparison[0].accuracy }}%</b><br><small>Model Accuracy</small></div>
+<div class="stat"><b>1,025</b><br><small>Patients Data</small></div>
+<div class="stat"><b>5</b><br><small>Clinical Features</small></div>
+</div>
 <p>✓ Trained on Cleveland Heart Disease Dataset</p>
 <p>✓ Risk score + Probability with explanation</p>
 <p>✓ Educational prototype - Not a medical diagnosis</p>
+<p style="font-size:12px; color:#888;">Accuracy is calculated on held-out test data (20% split). Not a clinical diagnosis.</p>
 </div>
+
 <div class="card">
 <h2 style="margin:0;">Patient Assessment</h2><p style="color:#777; margin:5px 0;">Fill all clinical values</p>
 <label>Age (Years)</label><input type="number" id="age" placeholder="Ex: 52">
@@ -43,114 +51,126 @@ button{width:100%; background:#1a2340; color:white; border:none; padding:15px; b
 <label>Resting Blood Pressure</label><input type="number" id="trestbps" placeholder="Ex: 125">
 <label>Cholesterol (mg/dl)</label><input type="number" id="chol" placeholder="Ex: 212">
 <button onclick="predict()">Analyze ❤️</button>
-<p style="font-size:12px; color:#888; text-align:center;">This is an educational prototype. It does not replace professional diagnosis.</p>
+<p style="font-size:12px; color:#888; text-align:center;">This is an educational prototype. It does not replace medical advice.</p>
 </div>
 </div>
+
 <div style="max-width:1200px; margin:0 auto; padding:0 40px 40px;">
 <div style="text-align:center; margin:20px 0 25px;">
-<span style="background:#dbeafe; color:#1d4ed8; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:800;">📊 HEALTH DASHBOARD</span>
+<span style="background:#dbeafe; color:#1d4ed8; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700;">DASHBOARD</span>
 <h2 style="font-size:32px; margin:12px 0 5px;">Live Prediction Dashboard</h2>
 <p style="color:#777;">Your recent assessments - saved in this browser</p>
 </div>
 <div style="display:flex; gap:20px; flex-wrap:wrap;">
-<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb; text-align:center;"><h1 id="dTotal" style="font-size:36px; margin:0;">0</h1><p style="color:#777;">Total Checks</p></div>
-<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb; text-align:center;"><h1 id="dHigh" style="font-size:36px; margin:0; color:#e63946;">0</h1><p style="color:#777;">🔴 High Risk</p></div>
-<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb; text-align:center;"><h1 id="dLow" style="font-size:36px; margin:0; color:#22c55e;">0</h1><p style="color:#777;">🟢 Healthy</p></div>
-<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb; text-align:center;"><h1 id="dAvg" style="font-size:36px; margin:0; color:#3b82f6;">0%</h1><p style="color:#777;">Avg Risk %</p></div>
+<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb;"><small>Total Checks</small><h2 id="totalChecks">0</h2></div>
+<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb;"><small>High Risk</small><h2 id="highCount" style="color:#e63946;">0</h2></div>
+<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb;"><small>Low Risk</small><h2 id="lowCount" style="color:#22c55e;">0</h2></div>
+<div style="flex:1; min-width:200px; background:white; padding:22px; border-radius:16px; border:1px solid #e5e7eb;"><small>Last Risk %</small><h2 id="lastProb">--</h2></div>
 </div>
 <div style="background:white; padding:22px; border-radius:16px; margin-top:20px; border:1px solid #e5e7eb;">
 <h3 style="margin:0;">🕒 Recent Predictions</h3>
-<table class="hist"><thead><tr><th>Age</th><th>BP</th><th>Chol</th><th>Result</th><th>Risk %</th></tr></thead><tbody id="histBody"><tr><td colspan="5" style="text-align:center; color:#888;">No predictions yet - Try one above!</td></tr></tbody></table>
-<button onclick="clearHist()" style="background:#fee2e2; color:#e63946; width:auto; padding:10px 18px; font-size:13px;">Clear History</button>
+<table class="hist"><thead><tr><th>Age</th><th>BP</th><th>Chol</th><th>Result</th><th>Risk %</th></tr></thead><tbody id="histBody"></tbody></table>
+<button onclick="clearHist()" style="background:#fee2e2; color:#e63946; width:auto; padding:10px 18px; font-size:14px;">Clear History</button>
 </div>
 
+<!-- CORRECTED: Heart Rate Check, NOT ECG -->
 <div style="text-align:center; margin:50px 0 25px;">
-<span style="background:#fee2e2; color:#dc2626; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:800;">💓 ECG CLASSIFICATION</span>
-<h2 style="font-size:32px; margin:12px 0 5px;">ECG Heart Rhythm Check</h2>
-<p style="color:#777;">Enter Heart Rate (BPM) - AI will classify rhythm</p>
+<span style="background:#fee2e2; color:#dc2626; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700;">HEART RATE CHECK</span>
+<h2 style="font-size:32px; margin:12px 0 5px;">Heart Rate Check</h2>
+<p style="color:#777;">Enter Heart Rate (BPM) - Check if it is in normal resting range</p>
 </div>
 <div style="display:flex; gap:20px; flex-wrap:wrap;">
 <div style="flex:1; min-width:300px; background:#1a2340; color:white; padding:26px; border-radius:16px;">
-<p style="margin:0; color:#94a3b8; font-size:13px;">LIVE ECG SIGNAL</p>
-<div class="ecg-line" id="ecgLine">____/\____/\____/\____/\____/\____</div>
+<p style="margin:0; color:#94a3b8; font-size:13px;">HEART RATE MONITOR</p>
+<div class="ecg-line" id="ecgLine">____/\____/\____/\____/\____</div>
 <h1 id="ecgBPM" style="font-size:48px; margin:10px 0; color:white;">-- BPM</h1>
 <p id="ecgStatus" style="font-size:16px; font-weight:700;">Enter BPM to check</p>
 </div>
 <div style="flex:1; min-width:300px; background:white; padding:26px; border-radius:16px; border:1px solid #e5e7eb;">
 <label style="margin-top:0;">Heart Rate (BPM) 30 - 180</label><input type="number" id="bpm" placeholder="Ex: 72">
 <label>Age</label><input type="number" id="ecgAge" placeholder="Ex: 52">
-<button onclick="checkECG()" style="background:#e63946;">Check ECG ❤️</button>
-<div id="ecgResult" style="margin-top:15px; padding:12px; border-radius:10px; background:#f8fafc; font-size:14px; display:none;"></div>
-<p style="font-size:12px; color:#888;">Normal: 60-100 BPM | Tachycardia: &gt;100 | Bradycardia: &lt;60</p>
+<button onclick="checkHeartRate()" style="background:#e63946;">Check Heart Rate ❤️</button>
+<div id="ecgResult" style="margin-top:15px; padding:12px; border-radius:10px; background:#f8fafc; font-size:14px;"></div>
+<p style="font-size:12px; color:#888;">Normal: 60-100 BPM | Low: &lt;60 | High: &gt;100<br>Note: This is BPM screening only. It is NOT an ECG waveform analysis and cannot detect rhythm abnormalities.</p>
 </div>
 </div>
 
+<!-- CORRECTED: Model Comparison uses real values from app.py -->
 <div style="text-align:center; margin:40px 0 25px;">
-<span style="background:#eef2ff; color:#4f46e5; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:800;">⚙️ MODEL PERFORMANCE</span>
+<span style="background:#eef2ff; color:#4f46e5; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700;">MODEL COMPARISON</span>
 <h2 style="font-size:32px; margin:12px 0 5px;">Model Comparison</h2>
-<p style="color:#777;">We tested 3 algorithms on 1,025 patients. Random Forest won.</p>
+<p style="color:#777;">We tested 3 algorithms on 1,025 patients. Random Forest performed best on test data.</p>
 </div>
 <div style="display:flex; gap:20px; flex-wrap:wrap;">
-<div style="flex:1; min-width:260px; background:white; padding:24px; border-radius:16px; border:2px solid #22c55e; position:relative;">
-<span style="position:absolute; top:-12px; left:20px; background:#22c55e; color:white; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:800;">🏆 BEST MODEL</span>
-<h3 style="margin:5px 0;">🌲 Random Forest</h3><p style="color:#777; font-size:13px;">Ensemble • 100 Trees</p>
-<h1 style="font-size:42px; margin:10px 0;">98.54%</h1>
-<div style="background:#f1f5f9; height:10px; border-radius:10px;"><div style="width:98%; height:10px; background:#22c55e; border-radius:10px;"></div></div>
-<p style="font-size:13px; color:#555; margin-top:12px;">Precision: 98% | Recall: 99% | F1: 98%</p>
+{% for m in comparison %}
+<div style="flex:1; min-width:260px; background:white; padding:24px; border-radius:16px; border:2px solid {% if loop.first %}#22c55e{% else %}#e5e7eb{% endif %};">
+{% if loop.first %}<span style="background:#22c55e; color:white; padding:4px 12px; border-radius:20px; font-size:12px;">BEST MODEL</span>{% endif %}
+<h3 style="margin:5px 0;">{{ m.name }}</h3>
+<h1 style="font-size:42px; margin:10px 0;">{{ m.accuracy }}%</h1>
+<div style="background:#f1f5f9; height:10px; border-radius:10px;"><div style="width:{{ m.accuracy }}%; height:10px; background:#22c55e; border-radius:10px;"></div></div>
+<p style="font-size:13px; color:#555; margin-top:12px;">Test Set Accuracy: {{ m.accuracy }}%<br><small>Evaluated on 20% held-out test data</small></p>
 </div>
-<div style="flex:1; min-width:260px; background:white; padding:24px; border-radius:16px; border:1px solid #e5e7eb;">
-<h3 style="margin:0;">📈 Logistic Regression</h3><p style="color:#777; font-size:13px;">Linear Baseline</p>
-<h1 style="font-size:42px; margin:10px 0;">79.02%</h1>
-<div style="background:#f1f5f9; height:10px; border-radius:10px;"><div style="width:79%; height:10px; background:#3b82f6; border-radius:10px;"></div></div>
-<p style="font-size:13px; color:#555; margin-top:12px;">Precision: 78% | Recall: 80% | F1: 79%</p>
+{% endfor %}
 </div>
-<div style="flex:1; min-width:260px; background:white; padding:24px; border-radius:16px; border:1px solid #e5e7eb;">
-<h3 style="margin:0;">🔍 Support Vector Machine</h3><p style="color:#777; font-size:13px;">Kernel Based</p>
-<h1 style="font-size:42px; margin:10px 0;">53.66%</h1>
-<div style="background:#f1f5f9; height:10px; border-radius:10px;"><div style="width:53%; height:10px; background:#f59e0b; border-radius:10px;"></div></div>
-<p style="font-size:13px; color:#555; margin-top:12px;">Precision: 52% | Recall: 54% | F1: 53%</p>
-</div>
-</div>
+
 <div style="text-align:center; margin:50px 0 25px;">
-<span style="background:#fef3c7; color:#d97706; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:800;">✨ HOW IT WORKS</span>
+<span style="background:#fef3c7; color:#d97706; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700;">HOW IT WORKS</span>
 <h2 style="font-size:32px; margin:12px 0;">3 Simple Steps</h2>
 </div>
 <div style="display:flex; gap:20px; flex-wrap:wrap;">
-<div style="flex:1; min-width:220px; background:white; padding:24px; border-radius:16px; text-align:center; border:1px solid #e5e7eb;"><div style="width:55px; height:55px; background:#1a2340; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; margin:0 auto;">1</div><h3>Enter Data</h3><p style="color:#777; font-size:14px;">Provide 5 clinical values like age, BP & cholesterol</p></div>
-<div style="flex:1; min-width:220px; background:white; padding:24px; border-radius:16px; text-align:center; border:1px solid #e5e7eb;"><div style="width:55px; height:55px; background:#3b82f6; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; margin:0 auto;">2</div><h3>AI Analysis</h3><p style="color:#777; font-size:14px;">Random Forest analyzes 1,025 patient patterns in seconds</p></div>
-<div style="flex:1; min-width:220px; background:white; padding:24px; border-radius:16px; text-align:center; border:1px solid #e5e7eb;"><div style="width:55px; height:55px; background:#22c55e; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; margin:0 auto;">3</div><h3>Get Report</h3><p style="color:#777; font-size:14px;">Instant risk score with probability & explanation</p></div>
+<div style="flex:1; min-width:220px; background:white; padding:24px; border-radius:16px; text-align:center; border:1px solid #e5e7eb;"><div style="font-size:30px;">📝</div><h3>1. Enter Values</h3><p style="color:#777; font-size:14px;">Enter age, BP, cholesterol and chest pain type</p></div>
+<div style="flex:1; min-width:220px; background:white; padding:24px; border-radius:16px; text-align:center; border:1px solid #e5e7eb;"><div style="font-size:30px;">🤖</div><h3>2. AI Prediction</h3><p style="color:#777; font-size:14px;">Random Forest model predicts risk with probability</p></div>
+<div style="flex:1; min-width:220px; background:white; padding:24px; border-radius:16px; text-align:center; border:1px solid #e5e7eb;"><div style="font-size:30px;">📊</div><h3>3. See Explanation</h3><p style="color:#777; font-size:14px;">See which factor contributed most to your result</p></div>
 </div>
 </div>
-<div class="popup" id="popup"><div class="popup-box"><div style="font-size:40px;">❤️</div><h2>Prediction Result</h2><h3 id="resTitle"></h3><h1 id="resProb" style="color:#e63946;"></h1><p id="resText"></p>
-<h3 style="text-align:left; margin-top:20px;">🧠 Why this result?</h3><div id="reasons"></div>
+
+<div class="popup" id="popup"><div class="popup-box"><div style="font-size:40px;">❤️</div><h2>Prediction Result</h2><h1 id="resTitle"></h1><p id="resProb"></p><p id="resExplain" style="background:#f8fafc; padding:12px; border-radius:10px; font-size:14px; text-align:left;"></p>
+<h3 style="text-align:left; margin-top:20px;">🔍 Why this result?</h3><div id="reasons"></div>
+<p id="resDisclaimer" style="font-size:12px; color:#888; margin-top:15px;"></p>
 <button onclick="closePopup()">Close X</button></div></div>
+
 <script>
-function loadDash(){let h=JSON.parse(localStorage.getItem('heartHist')||'[]');let high=h.filter(x=>x.result=='HIGH RISK').length;let avg=h.length?Math.round(h.reduce((a,b)=>a+b.prob,0)/h.length):0;document.getElementById('dTotal').innerText=h.length;document.getElementById('dHigh').innerText=high;document.getElementById('dLow').innerText=h.length-high;document.getElementById('dAvg').innerText=avg+'%';let tb=document.getElementById('histBody');if(!h.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center; color:#888;">No predictions yet - Try one above!</td></tr>';return;}tb.innerHTML=h.slice(-5).reverse().map(x=>'<tr><td>'+x.age+'</td><td>'+x.bp+'</td><td>'+x.chol+'</td><td>'+(x.result=='HIGH RISK'?'🔴 HIGH RISK':'🟢 Healthy')+'</td><td>'+x.prob+'%</td></tr>').join('');}
+function loadDash(){let h=JSON.parse(localStorage.getItem('heartHist')||'[]');let high=h.filter(x=>x.result=='HIGH RISK').length;document.getElementById('totalChecks').innerText=h.length;document.getElementById('highCount').innerText=high;document.getElementById('lowCount').innerText=h.length-high;document.getElementById('lastProb').innerText=h.length?h[h.length-1].prob+'%':'--';document.getElementById('histBody').innerHTML=h.slice().reverse().map(x=>`<tr><td>${x.age}</td><td>${x.bp}</td><td>${x.chol}</td><td>${x.result}</td><td>${x.prob}%</td></tr>`).join('');}
 function clearHist(){localStorage.removeItem('heartHist');loadDash();}
-function checkECG(){let bpm=+document.getElementById('bpm').value;if(!bpm){alert('BPM podu pa!');return;}document.getElementById('ecgBPM').innerText=bpm+' BPM';let st=document.getElementById('ecgStatus');let res=document.getElementById('ecgResult');res.style.display='block';
-if(bpm>=60&&bpm<=100){st.innerText='✅ NORMAL SINUS RHYTHM';st.style.color='#22c55e';res.innerHTML='<b style="color:#22c55e;">✅ NORMAL</b><br>Heart rate normal range la iruku. Regular rhythm. No immediate concern.';}
-else if(bpm>100){st.innerText='⚠️ TACHYCARDIA DETECTED';st.style.color='#f59e0b';res.innerHTML='<b style="color:#f59e0b;">⚠️ TACHYCARDIA - Fast Heartbeat</b><br>BPM 100 ku mela iruku. Stress, fever, caffeine kaaranam ah irukalam. Rest edu, doctor kitta kaatu.';}
-else{st.innerText='⚠️ BRADYCARDIA DETECTED';st.style.color='#e63946';res.innerHTML='<b style="color:#e63946;">⚠️ BRADYCARDIA - Slow Heartbeat</b><br>BPM 60 ku keela iruku. Dizziness iruntha immediate ah doctor paaru.';}}
+
+// CORRECTED: Heart Rate Check - Calls backend, no fake ECG diagnosis
+async function checkHeartRate(){
+  let bpm=+document.getElementById('bpm').value;
+  if(!bpm){alert('Please enter BPM');return;}
+  document.getElementById('ecgBPM').innerText=bpm+' BPM';
+  let res=await fetch('/heart-rate-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bpm:bpm})});
+  let out=await res.json();
+  let st=document.getElementById('ecgStatus'); st.innerText=out.status;
+  st.style.color = bpm>=60 && bpm<=100 ? '#22c55e' : '#f59e0b';
+  document.getElementById('ecgResult').innerHTML='<b>'+out.status+'</b><br>'+out.message+'<br><br><small>'+out.note+'</small>';
+}
+
 async function predict(){
-let age=+document.getElementById('age').value; let cp=+document.getElementById('cp').value; let bp=+document.getElementById('trestbps').value; let chol=+document.getElementById('chol').value;
-let data={age:age,sex:document.getElementById('sex').value,cp:cp,trestbps:bp,chol:chol};
-let res=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let out=await res.json();
-document.getElementById('resTitle').innerText=out.result;document.getElementById('resProb').innerText=out.probability+'%';document.getElementById('resText').innerText=out.result=='HIGH RISK'?'Please consult doctor immediately!':'No Heart Disease - Stay Healthy!';
-let h=JSON.parse(localStorage.getItem('heartHist')||'[]');h.push({age:age,bp:bp,chol:chol,result:out.result,prob:out.probability});localStorage.setItem('heartHist',JSON.stringify(h));loadDash();
-let html='';
-if(age>=55) html+='<div class="reason">🔴 <b>Age '+age+'</b> - Older age increases heart risk (+35%)</div>';
-else if(age>=45) html+='<div class="reason">🟡 <b>Age '+age+'</b> - Moderate risk age (+15%)</div>';
-else html+='<div class="reason good">🟢 <b>Age '+age+'</b> - Young age, lower risk</div>';
-if(chol>=240) html+='<div class="reason">🔴 <b>Cholesterol '+chol+'</b> - Very High! (+30%)</div>';
-else if(chol>=200) html+='<div class="reason">🟡 <b>Cholesterol '+chol+'</b> - Borderline High (+18%)</div>';
-else html+='<div class="reason good">🟢 <b>Cholesterol '+chol+'</b> - Normal range</div>';
-if(bp>=140) html+='<div class="reason">🔴 <b>BP '+bp+'</b> - High BP (+25%)</div>';
-else if(bp>=130) html+='<div class="reason">🟡 <b>BP '+bp+'</b> - Slightly High (+10%)</div>';
-else html+='<div class="reason good">🟢 <b>BP '+bp+'</b> - Normal BP</div>';
-if(cp>=1) html+='<div class="reason">🔴 <b>Chest Pain '+cp+'</b> - Chest pain present (+20%)</div>';
-else html+='<div class="reason good">🟢 <b>Chest Pain '+cp+'</b> - No typical chest pain</div>';
-document.getElementById('reasons').innerHTML=html;
-document.getElementById('popup').style.display='flex';
+  let age=+document.getElementById('age').value; let cp=+document.getElementById('cp').value; let bp=+document.getElementById('trestbps').value; let chol=+document.getElementById('chol').value;
+  if(!age||!bp||!chol){alert('Please fill all values');return;}
+  let data={age:age,sex:document.getElementById('sex').value,cp:cp,trestbps:bp,chol:chol};
+  let res=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  let out=await res.json();
+  document.getElementById('resTitle').innerText=out.result;
+  document.getElementById('resProb').innerText='Risk Probability: '+out.probability+'%';
+  document.getElementById('resExplain').innerText=out.explanation || '';
+  document.getElementById('resDisclaimer').innerText=out.disclaimer || '';
+  let h=JSON.parse(localStorage.getItem('heartHist')||'[]');h.push({age:age,bp:bp,chol:chol,result:out.result,prob:out.probability});localStorage.setItem('heartHist',JSON.stringify(h));
+  let html='';
+  if(age>=55) html+='<div class="reason">🔴 <b>Age '+age+'</b> - Older age increases heart risk</div>';
+  else if(age>=45) html+='<div class="reason">🟡 <b>Age '+age+'</b> - Moderate risk age</div>';
+  else html+='<div class="reason good">🟢 <b>Age '+age+'</b> - Young age, lower risk</div>';
+  if(chol>=240) html+='<div class="reason">🔴 <b>Cholesterol '+chol+'</b> - Very High!</div>';
+  else if(chol>=200) html+='<div class="reason">🟡 <b>Cholesterol '+chol+'</b> - Borderline High</div>';
+  else html+='<div class="reason good">🟢 <b>Cholesterol '+chol+'</b> - Normal range</div>';
+  if(bp>=140) html+='<div class="reason">🔴 <b>BP '+bp+'</b> - High BP</div>';
+  else if(bp>=130) html+='<div class="reason">🟡 <b>BP '+bp+'</b> - Slightly High</div>';
+  else html+='<div class="reason good">🟢 <b>BP '+bp+'</b> - Normal BP</div>';
+  if(cp>=1) html+='<div class="reason">🔴 <b>Chest Pain '+cp+'</b> - Chest pain present</div>';
+  else html+='<div class="reason good">🟢 <b>Chest Pain '+cp+'</b> - No typical chest pain</div>';
+  document.getElementById('reasons').innerHTML=html;
+  document.getElementById('popup').style.display='flex';
+  loadDash();
 }
 function closePopup(){document.getElementById('popup').style.display='none';}
 loadDash();
